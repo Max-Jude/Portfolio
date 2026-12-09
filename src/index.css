@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* The app toggles a .dark class on <html>. Tailwind v4 defaults to the OS setting,
+   so we tell it to use the class instead. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn: var(--warn);
+}
+
+:root {
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eceef3;
+  --ink: #101828;
+  --ink-2: #475467;
+  --ink-3: #5f6b7e;
+  --line: #e1e4eb;
+  --line-strong: #c9cfdb;
+  --accent: #2f4bff;
+  --on-accent: #ffffff;
+  --accent-text: #2a43e0;
+  --accent-soft: #e8ecff;
+  --danger: #c4281c;
+  --danger-soft: #fdeceb;
+  --success: #067647;
+  --success-soft: #e3f6ec;
+  --warn: #93370d;
+  --warn-soft: #fef3e0;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0c111d;
+  --surface: #131a2b;
+  --surface-2: #1b2438;
+  --ink: #eef1f8;
+  --ink-2: #b4bdd1;
+  --ink-3: #8f9ab2;
+  --line: #243049;
+  --line-strong: #34425f;
+  --accent: #8da2ff;
+  --on-accent: #0c111d;
+  --accent-text: #a8b8ff;
+  --accent-soft: #1c2650;
+  --danger: #f97066;
+  --danger-soft: #3a1714;
+  --success: #47cd89;
+  --success-soft: #0f2e22;
+  --warn: #fdb022;
+  --warn-soft: #3a2a0c;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-lg {
+    @apply h-12 rounded-xl px-6 text-[15px];
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[13px];
+  }
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:bg-accent/90;
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-ink hover:bg-surface-2;
+  }
+  .btn-ghost {
+    @apply text-ink-2 hover:bg-surface-2 hover:text-ink;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-danger/90 dark:text-canvas;
+  }
+  .icon-btn {
+    @apply inline-flex size-9 items-center justify-center rounded-lg text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink disabled:pointer-events-none disabled:opacity-40;
+  }
+  .input {
+    @apply block h-10 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-ink-3 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:opacity-60;
+  }
+  textarea.input {
+    @apply h-auto py-2.5 leading-relaxed;
+  }
+  .input[aria-invalid="true"] {
+    @apply border-danger focus:ring-danger/30;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-surface px-2.5 py-1 text-[13px] font-medium text-ink-2;
+  }
+  .section-rule {
+    @apply border-t border-line;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
